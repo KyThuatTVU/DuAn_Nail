@@ -1,0 +1,19 @@
+<?php
+namespace Models;
+
+class Store {
+    private $db;
+
+    public function __construct() {
+        $this->db = \Database::getInstance()->getConnection();
+    }
+
+    public function getById($storeId = 1) {
+        $sql = "SELECT * FROM stores WHERE store_id = ?";
+        $stmt = $this->db->prepare($sql);
+        $stmt->bind_param("i", $storeId);
+        $stmt->execute();
+        return $stmt->get_result()->fetch_assoc();
+    }
+}
+?>
