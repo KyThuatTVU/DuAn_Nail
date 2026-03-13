@@ -29,7 +29,7 @@ ob_start();
 </section>
 
 <!-- Featured Services -->
-<section class="py-20 bg-[#f5f1e8] dark:bg-gray-900">
+<section class="py-20 bg-[#ebe5d9] dark:bg-gray-900">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 class="text-4xl md:text-5xl font-bold text-center mb-4 text-gray-900 dark:text-white">Our Services</h2>
         <p class="text-center text-gray-600 dark:text-gray-400 mb-16">

@@ -16,22 +16,22 @@
 
             <!-- Center Menu -->
             <div class="hidden lg:flex items-center space-x-10">
-                <a href="/DuAnWebDatLichNail/" class="text-gray-800 dark:text-gray-200 hover:text-amber-600 dark:hover:text-amber-400 transition font-medium text-lg">
+                <a href="/DuAnWebDatLichNail/" class="nav-link text-gray-800 dark:text-gray-200 hover:text-amber-600 dark:hover:text-amber-400 transition font-medium text-lg">
                     Home
                 </a>
-                <a href="/DuAnWebDatLichNail/about" class="text-gray-800 dark:text-gray-200 hover:text-amber-600 dark:hover:text-amber-400 transition font-medium text-lg">
+                <a href="/DuAnWebDatLichNail/about" class="nav-link text-gray-800 dark:text-gray-200 hover:text-amber-600 dark:hover:text-amber-400 transition font-medium text-lg">
                     About Us
                 </a>
-                <a href="/DuAnWebDatLichNail/booking" class="text-gray-800 dark:text-gray-200 hover:text-amber-600 dark:hover:text-amber-400 transition font-medium text-lg">
+                <a href="/DuAnWebDatLichNail/booking" class="nav-link text-gray-800 dark:text-gray-200 hover:text-amber-600 dark:hover:text-amber-400 transition font-medium text-lg">
                     Bookings
                 </a>
-                <a href="/DuAnWebDatLichNail/services" class="text-gray-800 dark:text-gray-200 hover:text-amber-600 dark:hover:text-amber-400 transition font-medium text-lg">
+                <a href="/DuAnWebDatLichNail/services" class="nav-link text-gray-800 dark:text-gray-200 hover:text-amber-600 dark:hover:text-amber-400 transition font-medium text-lg">
                     Services
                 </a>
-                <a href="/DuAnWebDatLichNail/contact" class="text-gray-800 dark:text-gray-200 hover:text-amber-600 dark:hover:text-amber-400 transition font-medium text-lg">
+                <a href="/DuAnWebDatLichNail/contact" class="nav-link text-gray-800 dark:text-gray-200 hover:text-amber-600 dark:hover:text-amber-400 transition font-medium text-lg">
                     Contact
                 </a>
-                <a href="/DuAnWebDatLichNail/gallery" class="text-gray-800 dark:text-gray-200 hover:text-amber-600 dark:hover:text-amber-400 transition font-medium text-lg">
+                <a href="/DuAnWebDatLichNail/gallery" class="nav-link text-gray-800 dark:text-gray-200 hover:text-amber-600 dark:hover:text-amber-400 transition font-medium text-lg">
                     Gallery
                 </a>
             </div>
@@ -85,4 +85,26 @@ if (localStorage.getItem('darkMode') === 'true') {
     document.documentElement.classList.add('dark');
 }
 updateDarkModeIcons();
+
+// Active navigation link
+document.addEventListener('DOMContentLoaded', function() {
+    const currentPath = window.location.pathname;
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    navLinks.forEach(link => {
+        const linkPath = new URL(link.href).pathname;
+        
+        // Check if current path matches link path
+        if (currentPath === linkPath || 
+            (linkPath !== '/DuAnWebDatLichNail/' && currentPath.startsWith(linkPath))) {
+            link.classList.add('text-amber-600', 'dark:text-amber-400', 'font-bold');
+            link.classList.remove('text-gray-800', 'dark:text-gray-200');
+            
+            // Add underline indicator
+            link.style.borderBottom = '3px solid';
+            link.style.borderColor = 'currentColor';
+            link.style.paddingBottom = '4px';
+        }
+    });
+});
 </script>
