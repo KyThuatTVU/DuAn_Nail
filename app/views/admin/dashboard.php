@@ -50,10 +50,16 @@ ob_start();
                 <p class="text-gray-600 dark:text-gray-400">Add, edit, or remove services</p>
             </a>
 
-            <a href="/admin/gallery" class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md hover:shadow-lg transition text-center">
+            <a href="/DuAnWebDatLichNail/admin/gallery" class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md hover:shadow-lg transition text-center">
                 <div class="text-4xl mb-4">🖼️</div>
                 <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Manage Gallery</h3>
                 <p class="text-gray-600 dark:text-gray-400">Upload and manage gallery images</p>
+            </a>
+
+            <a href="/DuAnWebDatLichNail/admin/contact-settings" class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md hover:shadow-lg transition text-center">
+                <div class="text-4xl mb-4">📞</div>
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Contact Settings</h3>
+                <p class="text-gray-600 dark:text-gray-400">Manage floating buttons (Phone, Zalo, FB)</p>
             </a>
         </div>
     </div>

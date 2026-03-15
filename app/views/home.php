@@ -11,17 +11,17 @@ ob_start();
     </div>
     
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
-        <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 drop-shadow-lg">
+        <h1 class="text-6xl md:text-8xl font-bold text-white mb-8 drop-shadow-2xl" style="text-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 8px 30px rgba(251,146,60,0.4);">
             Pntbeauty
         </h1>
-        <p class="text-xl md:text-2xl text-white mb-8 max-w-2xl mx-auto drop-shadow-md">
+        <p class="text-2xl md:text-3xl text-white mb-10 max-w-3xl mx-auto drop-shadow-lg font-semibold" style="text-shadow: 0 2px 10px rgba(0,0,0,0.5);">
             Premium nail salon in Gladesville, Sydney. Where luxury beauty treatments meet expert craftsmanship.
         </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="/DuAnWebDatLichNail/booking" class="px-8 py-4 bg-gradient-to-r from-amber-400 to-amber-600 text-white rounded-full font-bold hover:shadow-lg transition transform hover:scale-105">
+        <div class="flex flex-col sm:flex-row gap-6 justify-center">
+            <a href="/DuAnWebDatLichNail/booking" class="px-10 py-5 bg-gradient-to-r from-amber-400 to-amber-600 text-white rounded-full font-bold text-lg hover:shadow-2xl transition transform hover:scale-110 shadow-xl" style="box-shadow: 0 8px 25px rgba(251,146,60,0.4), inset 0 1px 0 rgba(255,255,255,0.3);">
                 Book Your Appointment
             </a>
-            <a href="/DuAnWebDatLichNail/services" class="px-8 py-4 border-2 border-white text-white rounded-full font-bold hover:bg-white/10 transition">
+            <a href="/DuAnWebDatLichNail/services" class="px-10 py-5 border-3 border-white text-white rounded-full font-bold text-lg hover:bg-white/20 transition transform hover:scale-110 shadow-lg backdrop-blur-sm" style="box-shadow: 0 8px 25px rgba(255,255,255,0.2);">
                 Explore Services
             </a>
         </div>
@@ -39,7 +39,7 @@ ob_start();
         <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <!-- Left - Service Card Image -->
             <div class="relative">
-                <img src="/DuAnWebDatLichNail/app/components/img/manicure-services.jpg" alt="Manicure Services" class="w-full rounded-lg shadow-xl">
+                <img src="/DuAnWebDatLichNail/app/components/img/h1.jpg" alt="Manicure Services" class="w-full rounded-lg shadow-xl">
             </div>
             
             <!-- Right - Service Details -->
@@ -97,10 +97,10 @@ ob_start();
                 Trusted by leading brands
             </h3>
             <div class="flex items-center justify-center space-x-12 md:space-x-20 overflow-x-auto">
-                <img src="/DuAnWebDatLichNail/app/components/img/brand1.png" alt="News Corp" class="h-8 md:h-10 grayscale hover:grayscale-0 transition opacity-60 hover:opacity-100">
-                <img src="/DuAnWebDatLichNail/app/components/img/brand2.png" alt="Vogue" class="h-8 md:h-10 grayscale hover:grayscale-0 transition opacity-60 hover:opacity-100">
-                <img src="/DuAnWebDatLichNail/app/components/img/brand3.png" alt="New Daily" class="h-8 md:h-10 grayscale hover:grayscale-0 transition opacity-60 hover:opacity-100">
-                <img src="/DuAnWebDatLichNail/app/components/img/brand4.png" alt="Daily Mail" class="h-8 md:h-10 grayscale hover:grayscale-0 transition opacity-60 hover:opacity-100">
+                <img src="/DuAnWebDatLichNail/app/components/img/crop.png" alt="News Corp" class="h-8 md:h-10 grayscale hover:grayscale-0 transition opacity-60 hover:opacity-100">
+                <img src="/DuAnWebDatLichNail/app/components/img/vogue.webp" alt="Vogue" class="h-8 md:h-10 grayscale hover:grayscale-0 transition opacity-60 hover:opacity-100">
+                <img src="/DuAnWebDatLichNail/app/components/img/aily.png" alt="New Daily" class="h-8 md:h-10 grayscale hover:grayscale-0 transition opacity-60 hover:opacity-100">
+                <img src="/DuAnWebDatLichNail/app/components/img/nail.png" alt="Daily Mail" class="h-8 md:h-10 grayscale hover:grayscale-0 transition opacity-60 hover:opacity-100">
             </div>
         </div>
 
@@ -109,17 +109,17 @@ ob_start();
             <!-- Left Column - 2 images stacked -->
             <div class="space-y-4">
                 <div class="rounded-2xl overflow-hidden shadow-lg">
-                    <img src="/DuAnWebDatLichNail/app/components/img/gallery1.jpg" alt="Nail Design 1" class="w-full h-80 object-cover hover:scale-105 transition duration-300">
+                    <img src="/DuAnWebDatLichNail/app/components/img/h2.jpg" alt="Nail Design 1" class="w-full h-80 object-cover hover:scale-105 transition duration-300">
                 </div>
                 <div class="rounded-2xl overflow-hidden shadow-lg">
-                    <img src="/DuAnWebDatLichNail/app/components/img/gallery2.jpg" alt="Nail Design 2" class="w-full h-80 object-cover hover:scale-105 transition duration-300">
+                    <img src="/DuAnWebDatLichNail/app/components/img/h3.jpg" alt="Nail Design 2" class="w-full h-80 object-cover hover:scale-105 transition duration-300">
                 </div>
             </div>
             
             <!-- Center Column - 1 large image -->
             <div class="md:col-span-2">
                 <div class="rounded-2xl overflow-hidden shadow-lg h-full">
-                    <img src="/DuAnWebDatLichNail/app/components/img/gallery3.jpg" alt="Nail Design 3" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                    <img src="/DuAnWebDatLichNail/app/components/img/h4.jpg" alt="Nail Design 3" class="w-full h-full object-cover hover:scale-105 transition duration-300">
                 </div>
             </div>
         </div>
@@ -161,29 +161,29 @@ ob_start();
                 <div class="grid grid-cols-3 gap-3">
                     <!-- Row 1 -->
                     <div class="rounded-lg overflow-hidden shadow-md">
-                        <img src="/DuAnWebDatLichNail/app/components/img/nail1.jpg" alt="Nail Design 1" class="w-full h-32 object-cover">
+                        <img src="/DuAnWebDatLichNail/app/components/img/h5.webp" alt="Nail Design 1" class="w-full h-32 object-cover">
                     </div>
                     <div class="rounded-lg overflow-hidden shadow-md">
-                        <img src="/DuAnWebDatLichNail/app/components/img/nail2.jpg" alt="Nail Design 2" class="w-full h-32 object-cover">
+                        <img src="/DuAnWebDatLichNail/app/components/img/h6.jpg" alt="Nail Design 2" class="w-full h-32 object-cover">
                     </div>
                     <div class="rounded-lg overflow-hidden shadow-md">
-                        <img src="/DuAnWebDatLichNail/app/components/img/nail3.jpg" alt="Nail Design 3" class="w-full h-32 object-cover">
+                        <img src="/DuAnWebDatLichNail/app/components/img/h7.jpg" alt="Nail Design 3" class="w-full h-32 object-cover">
                     </div>
                     
                     <!-- Row 2 -->
                     <div class="rounded-lg overflow-hidden shadow-md">
-                        <img src="/DuAnWebDatLichNail/app/components/img/nail4.jpg" alt="Nail Design 4" class="w-full h-32 object-cover">
+                        <img src="/DuAnWebDatLichNail/app/components/img/h8.jpg" alt="Nail Design 4" class="w-full h-32 object-cover">
                     </div>
                     <div class="rounded-lg overflow-hidden shadow-md">
-                        <img src="/DuAnWebDatLichNail/app/components/img/nail5.jpg" alt="Nail Design 5" class="w-full h-32 object-cover">
+                        <img src="/DuAnWebDatLichNail/app/components/img/h9.webp" alt="Nail Design 5" class="w-full h-32 object-cover">
                     </div>
                     <div class="rounded-lg overflow-hidden shadow-md">
-                        <img src="/DuAnWebDatLichNail/app/components/img/nail6.jpg" alt="Nail Design 6" class="w-full h-32 object-cover">
+                        <img src="/DuAnWebDatLichNail/app/components/img/h10.jpg" alt="Nail Design 6" class="w-full h-32 object-cover">
                     </div>
                     
                     <!-- Row 3 with Business Card -->
                     <div class="rounded-lg overflow-hidden shadow-md">
-                        <img src="/DuAnWebDatLichNail/app/components/img/nail7.jpg" alt="Nail Design 7" class="w-full h-32 object-cover">
+                        <img src="/DuAnWebDatLichNail/app/components/img/h11.webp" alt="Nail Design 7" class="w-full h-32 object-cover">
                     </div>
                     <div class="rounded-lg overflow-hidden shadow-md bg-white p-4 flex items-center justify-center">
                         <div class="text-center">
@@ -193,30 +193,33 @@ ob_start();
                         </div>
                     </div>
                     <div class="rounded-lg overflow-hidden shadow-md">
-                        <img src="/DuAnWebDatLichNail/app/components/img/nail8.jpg" alt="Nail Design 8" class="w-full h-32 object-cover">
+                        <img src="/DuAnWebDatLichNail/app/components/img/h12.webp" alt="Nail Design 8" class="w-full h-32 object-cover">
                     </div>
                 </div>
-                
-                <!-- Call Us Button -->
-                <a href="tel:+61298791234" class="fixed bottom-8 right-8 bg-green-500 text-white px-6 py-3 rounded-full shadow-lg hover:bg-green-600 transition flex items-center space-x-2 z-50">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
-                    </svg>
-                    <span class="font-bold">Call Us</span>
-                </a>
             </div>
         </div>
     </div>
 </section>
 
 <!-- CTA Section -->
-<section class="py-20 bg-gradient-to-r from-amber-400 to-amber-600 dark:from-amber-900 dark:to-amber-800">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 class="text-4xl font-bold text-white mb-6">Ready to Experience Luxury?</h2>
-        <p class="text-xl text-amber-50 mb-8">
+<section 
+    class="py-20 bg-cover bg-center relative"
+    style="background-image: url('/DuAnWebDatLichNail/app/components/img/h13.jpg');"
+>
+    <!-- lớp phủ tối để chữ dễ nhìn -->
+    <div class="absolute inset-0 bg-black/40"></div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+        <h2 class="text-4xl font-bold text-white mb-6">
+            Ready to Experience Luxury?
+        </h2>
+
+        <p class="text-xl text-gray-100 mb-8">
             Book your appointment today and discover the Pntbeauty difference.
         </p>
-        <a href="/DuAnWebDatLichNail/booking" class="inline-block px-8 py-4 bg-white text-amber-600 rounded-full font-bold hover:shadow-lg transition transform hover:scale-105">
+
+        <a href="/DuAnWebDatLichNail/booking"
+           class="inline-block px-8 py-4 bg-white text-amber-600 rounded-full font-bold hover:shadow-lg transition transform hover:scale-105">
             Book Now
         </a>
     </div>

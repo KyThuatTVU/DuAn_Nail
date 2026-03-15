@@ -5,9 +5,13 @@ class BookingController extends \Controller {
     public function index() {
         $serviceModel = new \Models\Service();
         $services = $serviceModel->getAll(1);
+        
+        $shopModel = new \Models\Shop();
+        $shops = $shopModel->getAll();
 
         $this->render('booking', [
-            'services' => $services
+            'services' => $services,
+            'shops' => $shops
         ]);
     }
 
@@ -29,6 +33,7 @@ class BookingController extends \Controller {
 
         $bookingData = [
             'store_id' => 1,
+            'shop_id' => $data['shop_id'],
             'customer_id' => $customerId,
             'service_id' => $data['service_id'],
             'booking_date' => $data['booking_date'],

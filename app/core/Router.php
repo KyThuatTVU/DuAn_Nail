@@ -28,6 +28,8 @@ class Router {
         $this->get('/admin/bookings', 'AdminController@bookings');
         $this->get('/admin/services', 'AdminController@services');
         $this->get('/admin/gallery', 'AdminController@gallery');
+        $this->get('/admin/contact-settings', 'AdminController@contactSettings');
+        $this->post('/admin/contact-settings/update', 'AdminController@updateContactSettings');
     }
 
     public function get($path, $action) {

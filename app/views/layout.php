@@ -24,5 +24,6 @@
     </main>
     
     <?php require_once APP_PATH . '/components/Footer.php'; ?>
+    <?php require_once APP_PATH . '/components/FloatingButtons.php'; ?>
 </body>
 </html>

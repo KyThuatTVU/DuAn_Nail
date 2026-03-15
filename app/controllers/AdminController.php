@@ -157,5 +157,34 @@ class AdminController extends \Controller {
             'gallery' => $gallery
         ]);
     }
+
+    public function contactSettings() {
+        $storeModel = new \Models\Store();
+        $store = $storeModel->getStoreInfo();
+
+        $this->render('admin/contact-settings', [
+            'store' => $store
+        ]);
+    }
+
+    public function updateContactSettings() {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $phone = $_POST['phone'] ?? '';
+            $zalo = $_POST['zalo'] ?? '';
+            $facebook = $_POST['facebook'] ?? '';
+
+            $storeModel = new \Models\Store();
+            $result = $storeModel->updateContactInfo($phone, $zalo, $facebook);
+
+            if ($result) {
+                $_SESSION['success'] = 'Contact settings updated successfully!';
+            } else {
+                $_SESSION['error'] = 'Failed to update contact settings.';
+            }
+
+            header('Location: /DuAnWebDatLichNail/admin/contact-settings');
+            exit;
+        }
+    }
 }
 ?>
