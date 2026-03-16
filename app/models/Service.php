@@ -25,20 +25,29 @@ class Service {
     }
 
     public function create($data) {
-        $sql = "INSERT INTO services (store_id, service_name, description, price, duration_minutes) 
-                VALUES (?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO services (store_id, service_name, description, image_url, price, duration_minutes) 
+                VALUES (?, ?, ?, ?, ?, ?)";
         $stmt = $this->db->prepare($sql);
-        $stmt->bind_param("issdi", $data['store_id'], $data['service_name'], 
-                         $data['description'], $data['price'], $data['duration_minutes']);
+        $imageUrl = $data['image_url'] ?? null;
+        $stmt->bind_param("isssdi", $data['store_id'], $data['service_name'], 
+                         $data['description'], $imageUrl, $data['price'], $data['duration_minutes']);
         return $stmt->execute();
     }
 
     public function update($serviceId, $data) {
-        $sql = "UPDATE services SET service_name = ?, description = ?, price = ?, duration_minutes = ? 
+        $sql = "UPDATE services SET service_name = ?, description = ?, image_url = ?, price = ?, duration_minutes = ? 
                 WHERE service_id = ?";
         $stmt = $this->db->prepare($sql);
-        $stmt->bind_param("ssdii", $data['service_name'], $data['description'], 
+        $imageUrl = $data['image_url'] ?? null;
+        $stmt->bind_param("sssdii", $data['service_name'], $data['description'], $imageUrl,
                          $data['price'], $data['duration_minutes'], $serviceId);
+        return $stmt->execute();
+    }
+
+    public function delete($serviceId) {
+        $sql = "UPDATE services SET is_active = 0 WHERE service_id = ?";
+        $stmt = $this->db->prepare($sql);
+        $stmt->bind_param("i", $serviceId);
         return $stmt->execute();
     }
 }

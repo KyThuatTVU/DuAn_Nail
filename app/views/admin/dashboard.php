@@ -4,6 +4,10 @@ ob_start();
 // Lấy thống kê từ database
 $bookingModel = new \Models\Booking();
 $serviceModel = new \Models\Service();
+$shopModel = new \Models\Shop();
+
+// Lấy danh sách shops
+$shops = $shopModel->getAll();
 
 // Thống kê hôm nay
 $today = date('Y-m-d');
@@ -13,6 +17,23 @@ foreach ($todayBookings as $booking) {
     if ($booking['status'] === 'completed') {
         $todayRevenue += $booking['price'];
     }
+}
+
+// Thống kê theo shop
+$shopStats = [];
+foreach ($shops as $shop) {
+    $shopBookings = array_filter($todayBookings, fn($b) => $b['shop_id'] == $shop['shop_id']);
+    $shopRevenue = 0;
+    foreach ($shopBookings as $booking) {
+        if ($booking['status'] === 'completed') {
+            $shopRevenue += $booking['price'];
+        }
+    }
+    $shopStats[] = [
+        'shop_name' => $shop['shop_name'],
+        'bookings' => count($shopBookings),
+        'revenue' => $shopRevenue
+    ];
 }
 
 // Thống kê tổng quan
@@ -40,51 +61,67 @@ $recentBookings = array_slice($allBookings, 0, 5);
 <!-- Stats Cards -->
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
     <!-- Today's Bookings -->
-    <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl shadow-lg p-6 text-white">
-        <div class="flex items-center justify-between mb-4">
-            <div class="p-3 bg-white bg-opacity-30 rounded-lg">
-                <i class="fas fa-calendar-day text-2xl"></i>
+    <div class="relative bg-gradient-to-br from-blue-400 via-blue-500 to-blue-600 rounded-2xl shadow-xl p-6 text-white overflow-hidden transform hover:scale-105 transition-all duration-300">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mr-16 -mt-16"></div>
+        <div class="absolute bottom-0 left-0 w-24 h-24 bg-white opacity-10 rounded-full -ml-12 -mb-12"></div>
+        <div class="relative z-10">
+            <div class="flex items-center justify-between mb-4">
+                <div class="p-3 bg-white bg-opacity-20 backdrop-blur-sm rounded-xl shadow-lg">
+                    <i class="fas fa-calendar-day text-2xl"></i>
+                </div>
+                <span class="text-xs bg-white bg-opacity-20 backdrop-blur-sm px-3 py-1.5 rounded-full font-medium">Hôm nay</span>
             </div>
-            <span class="text-sm bg-white bg-opacity-20 px-3 py-1 rounded-full">Hôm nay</span>
+            <div class="text-4xl font-bold mb-1 drop-shadow-lg"><?php echo count($todayBookings); ?></div>
+            <p class="text-blue-50 font-medium">Lịch hẹn hôm nay</p>
         </div>
-        <div class="text-3xl font-bold mb-1"><?php echo count($todayBookings); ?></div>
-        <p class="text-blue-100">Lịch hẹn hôm nay</p>
     </div>
 
     <!-- Today's Revenue -->
-    <div class="bg-gradient-to-br from-green-500 to-green-600 rounded-xl shadow-lg p-6 text-white">
-        <div class="flex items-center justify-between mb-4">
-            <div class="p-3 bg-white bg-opacity-30 rounded-lg">
-                <i class="fas fa-dollar-sign text-2xl"></i>
+    <div class="relative bg-gradient-to-br from-emerald-400 via-emerald-500 to-emerald-600 rounded-2xl shadow-xl p-6 text-white overflow-hidden transform hover:scale-105 transition-all duration-300">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mr-16 -mt-16"></div>
+        <div class="absolute bottom-0 left-0 w-24 h-24 bg-white opacity-10 rounded-full -ml-12 -mb-12"></div>
+        <div class="relative z-10">
+            <div class="flex items-center justify-between mb-4">
+                <div class="p-3 bg-white bg-opacity-20 backdrop-blur-sm rounded-xl shadow-lg">
+                    <i class="fas fa-dollar-sign text-2xl"></i>
+                </div>
+                <span class="text-xs bg-white bg-opacity-20 backdrop-blur-sm px-3 py-1.5 rounded-full font-medium">Hôm nay</span>
             </div>
-            <span class="text-sm bg-white bg-opacity-20 px-3 py-1 rounded-full">Hôm nay</span>
+            <div class="text-4xl font-bold mb-1 drop-shadow-lg">A$<?php echo number_format($todayRevenue, 0); ?></div>
+            <p class="text-emerald-50 font-medium">Doanh thu hôm nay</p>
         </div>
-        <div class="text-3xl font-bold mb-1">A$<?php echo number_format($todayRevenue, 0); ?></div>
-        <p class="text-green-100">Doanh thu hôm nay</p>
     </div>
 
     <!-- Total Customers -->
-    <div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl shadow-lg p-6 text-white">
-        <div class="flex items-center justify-between mb-4">
-            <div class="p-3 bg-white bg-opacity-30 rounded-lg">
-                <i class="fas fa-users text-2xl"></i>
+    <div class="relative bg-gradient-to-br from-violet-400 via-violet-500 to-violet-600 rounded-2xl shadow-xl p-6 text-white overflow-hidden transform hover:scale-105 transition-all duration-300">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mr-16 -mt-16"></div>
+        <div class="absolute bottom-0 left-0 w-24 h-24 bg-white opacity-10 rounded-full -ml-12 -mb-12"></div>
+        <div class="relative z-10">
+            <div class="flex items-center justify-between mb-4">
+                <div class="p-3 bg-white bg-opacity-20 backdrop-blur-sm rounded-xl shadow-lg">
+                    <i class="fas fa-users text-2xl"></i>
+                </div>
+                <span class="text-xs bg-white bg-opacity-20 backdrop-blur-sm px-3 py-1.5 rounded-full font-medium">Tổng</span>
             </div>
-            <span class="text-sm bg-white bg-opacity-20 px-3 py-1 rounded-full">Tổng</span>
+            <div class="text-4xl font-bold mb-1 drop-shadow-lg"><?php echo $totalCustomers; ?></div>
+            <p class="text-violet-50 font-medium">Tổng khách hàng</p>
         </div>
-        <div class="text-3xl font-bold mb-1"><?php echo $totalCustomers; ?></div>
-        <p class="text-purple-100">Tổng khách hàng</p>
     </div>
 
     <!-- Active Services -->
-    <div class="bg-gradient-to-br from-amber-500 to-amber-600 rounded-xl shadow-lg p-6 text-white">
+    <div class="relative bg-gradient-to-br from-orange-400 via-orange-500 to-orange-600 rounded-2xl shadow-xl p-6 text-white overflow-hidden transform hover:scale-105 transition-all duration-300">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mr-16 -mt-16"></div>
+        <div class="absolute bottom-0 left-0 w-24 h-24 bg-white opacity-10 rounded-full -ml-12 -mb-12"></div>
+        <div class="relative z-10">
         <div class="flex items-center justify-between mb-4">
-            <div class="p-3 bg-white bg-opacity-30 rounded-lg">
+            <div class="p-3 bg-white bg-opacity-20 backdrop-blur-sm rounded-xl shadow-lg">
                 <i class="fas fa-hand-sparkles text-2xl"></i>
             </div>
-            <span class="text-sm bg-white bg-opacity-20 px-3 py-1 rounded-full">Hoạt động</span>
+            <span class="text-xs bg-white bg-opacity-20 backdrop-blur-sm px-3 py-1.5 rounded-full font-medium">Hoạt động</span>
         </div>
-        <div class="text-3xl font-bold mb-1"><?php echo $activeServices; ?></div>
-        <p class="text-amber-100">Dịch vụ đang có</p>
+        <div class="text-4xl font-bold mb-1 drop-shadow-lg"><?php echo $activeServices; ?></div>
+        <p class="text-orange-50 font-medium">Dịch vụ đang có</p>
+        </div>
     </div>
 </div>
 
@@ -127,6 +164,43 @@ $recentBookings = array_slice($allBookings, 0, 5);
     </div>
 </div>
 
+<!-- Shop Statistics -->
+<div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 mb-8">
+    <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-6">
+        <i class="fas fa-store text-amber-500 mr-2"></i>Thống kê theo Shop (Hôm nay)
+    </h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <?php foreach ($shopStats as $stat): ?>
+            <div class="p-5 bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 rounded-xl border-2 border-amber-200 dark:border-amber-800">
+                <div class="flex items-start justify-between mb-3">
+                    <div class="flex-1">
+                        <h4 class="font-bold text-gray-800 dark:text-white text-lg mb-1">
+                            <?php echo htmlspecialchars($stat['shop_name']); ?>
+                        </h4>
+                    </div>
+                    <div class="p-2 bg-amber-500 rounded-lg">
+                        <i class="fas fa-store text-white"></i>
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600 dark:text-gray-400">
+                            <i class="fas fa-calendar-check mr-1"></i>Lịch hẹn:
+                        </span>
+                        <span class="font-bold text-gray-800 dark:text-white"><?php echo $stat['bookings']; ?></span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600 dark:text-gray-400">
+                            <i class="fas fa-dollar-sign mr-1"></i>Doanh thu:
+                        </span>
+                        <span class="font-bold text-green-600 dark:text-green-400">A$<?php echo number_format($stat['revenue'], 0); ?></span>
+                    </div>
+                </div>
+            </div>
+        <?php endforeach; ?>
+    </div>
+</div>
+
 <!-- Recent Bookings & Quick Actions -->
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
     <!-- Recent Bookings -->
@@ -149,7 +223,12 @@ $recentBookings = array_slice($allBookings, 0, 5);
                             </div>
                             <div>
                                 <p class="font-semibold text-gray-800 dark:text-white"><?php echo htmlspecialchars($booking['name']); ?></p>
-                                <p class="text-sm text-gray-600 dark:text-gray-400"><?php echo htmlspecialchars($booking['service_name']); ?></p>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">
+                                    <?php echo htmlspecialchars($booking['service_name']); ?>
+                                    <?php if (!empty($booking['shop_name'])): ?>
+                                        <span class="text-amber-600 dark:text-amber-400">• <?php echo htmlspecialchars($booking['shop_name']); ?></span>
+                                    <?php endif; ?>
+                                </p>
                                 <p class="text-xs text-gray-500 dark:text-gray-500">
                                     <i class="far fa-calendar mr-1"></i><?php echo date('d/m/Y', strtotime($booking['booking_date'])); ?>
                                     <i class="far fa-clock ml-2 mr-1"></i><?php echo date('H:i', strtotime($booking['booking_time'])); ?>

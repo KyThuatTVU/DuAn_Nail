@@ -30,6 +30,21 @@ class Router {
         $this->get('/admin/gallery', 'AdminController@gallery');
         $this->get('/admin/contact-settings', 'AdminController@contactSettings');
         $this->post('/admin/contact-settings/update', 'AdminController@updateContactSettings');
+        
+        // Admin CRUD routes - Services
+        $this->post('/admin/create-service', 'AdminController@createService');
+        $this->post('/admin/update-service', 'AdminController@updateService');
+        $this->post('/admin/delete-service', 'AdminController@deleteService');
+        
+        // Admin CRUD routes - Gallery
+        $this->post('/admin/create-gallery', 'AdminController@createGallery');
+        $this->post('/admin/update-gallery', 'AdminController@updateGallery');
+        $this->post('/admin/delete-gallery', 'AdminController@deleteGallery');
+        
+        // Admin CRUD routes - Bookings
+        $this->post('/admin/update-booking', 'AdminController@updateBooking');
+        $this->post('/admin/update-booking-status', 'AdminController@updateBookingStatus');
+        $this->post('/admin/delete-booking', 'AdminController@deleteBooking');
     }
 
     public function get($path, $action) {

@@ -133,10 +133,13 @@ class AdminController extends \Controller {
 
     public function bookings() {
         $bookingModel = new \Models\Booking();
+        $shopModel = new \Models\Shop();
         $bookings = $bookingModel->getAll(1);
+        $shops = $shopModel->getAll();
 
         $this->render('admin/bookings', [
-            'bookings' => $bookings
+            'bookings' => $bookings,
+            'shops' => $shops
         ]);
     }
 
@@ -183,6 +186,266 @@ class AdminController extends \Controller {
             }
 
             header('Location: /DuAnWebDatLichNail/admin/contact-settings');
+            exit;
+        }
+    }
+
+    // Service Management
+    public function createService() {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $imageUrl = null;
+            
+            // Handle file upload
+            if (isset($_FILES['image_file']) && $_FILES['image_file']['error'] === UPLOAD_ERR_OK) {
+                $uploadDir = 'uploads/services/';
+                if (!file_exists($uploadDir)) {
+                    mkdir($uploadDir, 0777, true);
+                }
+                
+                $fileExtension = strtolower(pathinfo($_FILES['image_file']['name'], PATHINFO_EXTENSION));
+                $allowedExtensions = ['jpg', 'jpeg', 'png', 'webp'];
+                
+                if (in_array($fileExtension, $allowedExtensions)) {
+                    $fileName = uniqid() . '_' . time() . '.' . $fileExtension;
+                    $targetPath = $uploadDir . $fileName;
+                    
+                    if (move_uploaded_file($_FILES['image_file']['tmp_name'], $targetPath)) {
+                        $imageUrl = '/' . $targetPath;
+                    }
+                }
+            }
+            
+            $data = [
+                'store_id' => 1,
+                'service_name' => $_POST['service_name'] ?? '',
+                'description' => $_POST['description'] ?? '',
+                'image_url' => $imageUrl,
+                'price' => $_POST['price'] ?? 0,
+                'duration_minutes' => $_POST['duration_minutes'] ?? 0
+            ];
+
+            $serviceModel = new \Models\Service();
+            if ($serviceModel->create($data)) {
+                echo json_encode(['success' => true, 'message' => 'Thêm dịch vụ thành công!']);
+            } else {
+                echo json_encode(['success' => false, 'message' => 'Không thể thêm dịch vụ.']);
+            }
+            exit;
+        }
+    }
+
+    public function updateService() {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $serviceId = $_POST['service_id'] ?? 0;
+            $imageUrl = $_POST['image_url'] ?? null; // Keep existing image
+            
+            // Handle file upload
+            if (isset($_FILES['image_file']) && $_FILES['image_file']['error'] === UPLOAD_ERR_OK) {
+                $uploadDir = 'uploads/services/';
+                if (!file_exists($uploadDir)) {
+                    mkdir($uploadDir, 0777, true);
+                }
+                
+                $fileExtension = strtolower(pathinfo($_FILES['image_file']['name'], PATHINFO_EXTENSION));
+                $allowedExtensions = ['jpg', 'jpeg', 'png', 'webp'];
+                
+                if (in_array($fileExtension, $allowedExtensions)) {
+                    $fileName = uniqid() . '_' . time() . '.' . $fileExtension;
+                    $targetPath = $uploadDir . $fileName;
+                    
+                    if (move_uploaded_file($_FILES['image_file']['tmp_name'], $targetPath)) {
+                        // Delete old image if exists
+                        if ($imageUrl && file_exists(ltrim($imageUrl, '/'))) {
+                            unlink(ltrim($imageUrl, '/'));
+                        }
+                        $imageUrl = '/' . $targetPath;
+                    }
+                }
+            }
+            
+            $data = [
+                'service_name' => $_POST['service_name'] ?? '',
+                'description' => $_POST['description'] ?? '',
+                'image_url' => $imageUrl,
+                'price' => $_POST['price'] ?? 0,
+                'duration_minutes' => $_POST['duration_minutes'] ?? 0
+            ];
+
+            $serviceModel = new \Models\Service();
+            if ($serviceModel->update($serviceId, $data)) {
+                echo json_encode(['success' => true, 'message' => 'Cập nhật dịch vụ thành công!']);
+            } else {
+                echo json_encode(['success' => false, 'message' => 'Không thể cập nhật dịch vụ.']);
+            }
+            exit;
+        }
+    }
+
+    public function deleteService() {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $serviceId = $_POST['service_id'] ?? 0;
+            $serviceModel = new \Models\Service();
+            if ($serviceModel->delete($serviceId)) {
+                echo json_encode(['success' => true, 'message' => 'Xóa dịch vụ thành công!']);
+            } else {
+                echo json_encode(['success' => false, 'message' => 'Không thể xóa dịch vụ.']);
+            }
+            exit;
+        }
+    }
+
+    // Gallery Management
+    public function createGallery() {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $imageUrl = null;
+            
+            // Handle file upload
+            if (isset($_FILES['image_file']) && $_FILES['image_file']['error'] === UPLOAD_ERR_OK) {
+                $uploadDir = 'uploads/gallery/';
+                if (!file_exists($uploadDir)) {
+                    mkdir($uploadDir, 0777, true);
+                }
+                
+                $fileExtension = strtolower(pathinfo($_FILES['image_file']['name'], PATHINFO_EXTENSION));
+                $allowedExtensions = ['jpg', 'jpeg', 'png', 'webp'];
+                
+                if (in_array($fileExtension, $allowedExtensions)) {
+                    $fileName = uniqid() . '_' . time() . '.' . $fileExtension;
+                    $targetPath = $uploadDir . $fileName;
+                    
+                    if (move_uploaded_file($_FILES['image_file']['tmp_name'], $targetPath)) {
+                        $imageUrl = '/' . $targetPath;
+                    }
+                }
+            }
+            
+            if (!$imageUrl) {
+                echo json_encode(['success' => false, 'message' => 'Vui lòng chọn hình ảnh.']);
+                exit;
+            }
+            
+            $data = [
+                'store_id' => 1,
+                'image_url' => $imageUrl,
+                'image_title' => $_POST['image_title'] ?? '',
+                'description' => $_POST['description'] ?? '',
+                'display_order' => $_POST['display_order'] ?? 0
+            ];
+
+            $galleryModel = new \Models\Gallery();
+            if ($galleryModel->create($data)) {
+                echo json_encode(['success' => true, 'message' => 'Thêm ảnh thành công!']);
+            } else {
+                echo json_encode(['success' => false, 'message' => 'Không thể thêm ảnh.']);
+            }
+            exit;
+        }
+    }
+
+    public function updateGallery() {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $imageId = $_POST['image_id'] ?? 0;
+            $imageUrl = $_POST['image_url'] ?? null; // Keep existing image
+            
+            // Handle file upload
+            if (isset($_FILES['image_file']) && $_FILES['image_file']['error'] === UPLOAD_ERR_OK) {
+                $uploadDir = 'uploads/gallery/';
+                if (!file_exists($uploadDir)) {
+                    mkdir($uploadDir, 0777, true);
+                }
+                
+                $fileExtension = strtolower(pathinfo($_FILES['image_file']['name'], PATHINFO_EXTENSION));
+                $allowedExtensions = ['jpg', 'jpeg', 'png', 'webp'];
+                
+                if (in_array($fileExtension, $allowedExtensions)) {
+                    $fileName = uniqid() . '_' . time() . '.' . $fileExtension;
+                    $targetPath = $uploadDir . $fileName;
+                    
+                    if (move_uploaded_file($_FILES['image_file']['tmp_name'], $targetPath)) {
+                        // Delete old image if exists
+                        if ($imageUrl && file_exists(ltrim($imageUrl, '/'))) {
+                            unlink(ltrim($imageUrl, '/'));
+                        }
+                        $imageUrl = '/' . $targetPath;
+                    }
+                }
+            }
+            
+            $data = [
+                'image_url' => $imageUrl,
+                'image_title' => $_POST['image_title'] ?? '',
+                'description' => $_POST['description'] ?? '',
+                'display_order' => $_POST['display_order'] ?? 0
+            ];
+
+            $galleryModel = new \Models\Gallery();
+            if ($galleryModel->update($imageId, $data)) {
+                echo json_encode(['success' => true, 'message' => 'Cập nhật ảnh thành công!']);
+            } else {
+                echo json_encode(['success' => false, 'message' => 'Không thể cập nhật ảnh.']);
+            }
+            exit;
+        }
+    }
+
+    public function deleteGallery() {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $imageId = $_POST['image_id'] ?? 0;
+            $galleryModel = new \Models\Gallery();
+            if ($galleryModel->delete($imageId)) {
+                echo json_encode(['success' => true, 'message' => 'Xóa ảnh thành công!']);
+            } else {
+                echo json_encode(['success' => false, 'message' => 'Không thể xóa ảnh.']);
+            }
+            exit;
+        }
+    }
+
+    // Booking Management
+    public function updateBooking() {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $bookingId = $_POST['booking_id'] ?? 0;
+            $data = [
+                'shop_id' => $_POST['shop_id'] ?? null,
+                'booking_date' => $_POST['booking_date'] ?? '',
+                'booking_time' => $_POST['booking_time'] ?? '',
+                'notes' => $_POST['notes'] ?? ''
+            ];
+
+            $bookingModel = new \Models\Booking();
+            if ($bookingModel->update($bookingId, $data)) {
+                echo json_encode(['success' => true, 'message' => 'Cập nhật lịch hẹn thành công!']);
+            } else {
+                echo json_encode(['success' => false, 'message' => 'Không thể cập nhật lịch hẹn.']);
+            }
+            exit;
+        }
+    }
+
+    public function updateBookingStatus() {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $bookingId = $_POST['booking_id'] ?? 0;
+            $status = $_POST['status'] ?? '';
+
+            $bookingModel = new \Models\Booking();
+            if ($bookingModel->updateStatus($bookingId, $status)) {
+                echo json_encode(['success' => true, 'message' => 'Cập nhật trạng thái thành công!']);
+            } else {
+                echo json_encode(['success' => false, 'message' => 'Không thể cập nhật trạng thái.']);
+            }
+            exit;
+        }
+    }
+
+    public function deleteBooking() {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $bookingId = $_POST['booking_id'] ?? 0;
+            $bookingModel = new \Models\Booking();
+            if ($bookingModel->delete($bookingId)) {
+                echo json_encode(['success' => true, 'message' => 'Xóa lịch hẹn thành công!']);
+            } else {
+                echo json_encode(['success' => false, 'message' => 'Không thể xóa lịch hẹn.']);
+            }
             exit;
         }
     }
