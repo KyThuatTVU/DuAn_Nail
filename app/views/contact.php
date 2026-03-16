@@ -3,15 +3,16 @@ ob_start();
 ?>
 
 <!-- Page Header -->
-<section class="relative bg-gradient-to-r from-amber-50 to-amber-100 dark:from-gray-900 dark:to-gray-800 py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 class="text-5xl md:text-6xl font-bold text-gray-900 dark:text-white mb-4">Contact Us</h1>
-        <p class="text-xl text-gray-700 dark:text-gray-300">Get in touch with Pntbeauty</p>
+<section class="relative bg-cover bg-center py-20" style="background-image: url('/DuAnWebDatLichNail/app/components/img/h13.jpg');">
+    <div class="absolute inset-0 bg-black/40"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <h1 class="text-5xl md:text-6xl font-bold text-white mb-4 drop-shadow-lg">Contact Us</h1>
+        <p class="text-xl text-white drop-shadow-md">Get in touch with Pntbeauty</p>
     </div>
 </section>
 
 <!-- Contact Info & Map Section -->
-<section class="py-20 bg-white dark:bg-gray-900">
+<section class="py-20 bg-gradient-to-br from-pink-50 via-white to-pink-50 dark:bg-gray-900">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <!-- Left - Contact Information -->
@@ -23,23 +24,23 @@ ob_start();
                     <!-- Phone -->
                     <div class="flex items-start">
                         <div class="flex-shrink-0">
-                            <div class="w-14 h-14 bg-amber-100 dark:bg-amber-900 rounded-full flex items-center justify-center">
-                                <svg class="w-7 h-7 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <div class="w-14 h-14 bg-pink-100 dark:bg-pink-900 rounded-full flex items-center justify-center">
+                                <svg class="w-7 h-7 text-pink-600 dark:text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
                                 </svg>
                             </div>
                         </div>
                         <div class="ml-4">
                             <p class="text-sm text-gray-500 dark:text-gray-400">Phone</p>
-                            <a href="tel:0452369009" class="text-xl font-semibold text-gray-900 dark:text-white hover:text-amber-600">0452 369 009</a>
+                            <a href="tel:0452369009" class="text-xl font-semibold text-gray-900 dark:text-white hover:text-pink-600">0452 369 009</a>
                         </div>
                     </div>
                     
                     <!-- Address -->
                     <div class="flex items-start">
                         <div class="flex-shrink-0">
-                            <div class="w-14 h-14 bg-amber-100 dark:bg-amber-900 rounded-full flex items-center justify-center">
-                                <svg class="w-7 h-7 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <div class="w-14 h-14 bg-pink-100 dark:bg-pink-900 rounded-full flex items-center justify-center">
+                                <svg class="w-7 h-7 text-pink-600 dark:text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
                                 </svg>
@@ -54,23 +55,23 @@ ob_start();
                     <!-- Email -->
                     <div class="flex items-start">
                         <div class="flex-shrink-0">
-                            <div class="w-14 h-14 bg-amber-100 dark:bg-amber-900 rounded-full flex items-center justify-center">
-                                <svg class="w-7 h-7 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <div class="w-14 h-14 bg-pink-100 dark:bg-pink-900 rounded-full flex items-center justify-center">
+                                <svg class="w-7 h-7 text-pink-600 dark:text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                                 </svg>
                             </div>
                         </div>
                         <div class="ml-4">
                             <p class="text-sm text-gray-500 dark:text-gray-400">Email</p>
-                            <a href="mailto:info@pntbeauty.com" class="text-xl font-semibold text-gray-900 dark:text-white hover:text-amber-600">info@pntbeauty.com</a>
+                            <a href="mailto:info@pntbeauty.com" class="text-xl font-semibold text-gray-900 dark:text-white hover:text-pink-600">info@pntbeauty.com</a>
                         </div>
                     </div>
                 </div>
                 
                 <!-- Opening Hours -->
-                <div class="bg-[#f5f1e8] dark:bg-gray-800 rounded-lg p-6">
+                <div class="bg-pink-50 dark:bg-gray-800 rounded-lg p-6">
                     <h3 class="text-xl font-bold mb-4 text-gray-900 dark:text-white flex items-center">
-                        <svg class="w-6 h-6 mr-2 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-6 h-6 mr-2 text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
                         Opening Hours
@@ -105,7 +106,7 @@ ob_start();
 </section>
 
 <!-- Pricing Section -->
-<section class="py-20 bg-[#f5f1e8] dark:bg-gray-800">
+<section class="py-20 bg-pink-50 dark:bg-gray-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 class="text-4xl font-bold text-center mb-4 text-gray-900 dark:text-white">Our Services & Pricing</h2>
         <p class="text-center text-gray-600 dark:text-gray-400 mb-12">Premium nail care at competitive prices</p>
@@ -113,7 +114,7 @@ ob_start();
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <!-- Manicure Services -->
             <div class="bg-white dark:bg-gray-900 rounded-lg shadow-lg p-6">
-                <h3 class="text-2xl font-bold mb-4 text-amber-600">Manicure Services</h3>
+                <h3 class="text-2xl font-bold mb-4 text-pink-600">Manicure Services</h3>
                 <ul class="space-y-3">
                     <li class="flex justify-between text-gray-700 dark:text-gray-300">
                         <span>Shellac Manicure</span>
@@ -136,7 +137,7 @@ ob_start();
             
             <!-- Pedicure Services -->
             <div class="bg-white dark:bg-gray-900 rounded-lg shadow-lg p-6">
-                <h3 class="text-2xl font-bold mb-4 text-amber-600">Pedicure Services</h3>
+                <h3 class="text-2xl font-bold mb-4 text-pink-600">Pedicure Services</h3>
                 <ul class="space-y-3">
                     <li class="flex justify-between text-gray-700 dark:text-gray-300">
                         <span>Deluxe Pedicure</span>
@@ -155,7 +156,7 @@ ob_start();
             
             <!-- Special Services -->
             <div class="bg-white dark:bg-gray-900 rounded-lg shadow-lg p-6">
-                <h3 class="text-2xl font-bold mb-4 text-amber-600">Special Services</h3>
+                <h3 class="text-2xl font-bold mb-4 text-pink-600">Special Services</h3>
                 <ul class="space-y-3">
                     <li class="flex justify-between text-gray-700 dark:text-gray-300">
                         <span>Nail Art (per nail)</span>
@@ -178,7 +179,7 @@ ob_start();
         </div>
         
         <div class="text-center mt-12">
-            <a href="/DuAnWebDatLichNail/booking" class="inline-block px-10 py-4 bg-gradient-to-r from-amber-400 to-amber-600 text-white rounded-full font-bold text-lg hover:shadow-xl transition transform hover:scale-105">
+            <a href="/DuAnWebDatLichNail/booking" class="inline-block px-10 py-4 bg-gradient-to-r from-pink-400 to-pink-600 text-white rounded-full font-bold text-lg hover:shadow-xl transition transform hover:scale-105">
                 Book Your Appointment
             </a>
         </div>
@@ -186,36 +187,36 @@ ob_start();
 </section>
 
 <!-- Contact Form -->
-<section class="py-20 bg-white dark:bg-gray-900">
+<section class="py-20 bg-gradient-to-br from-pink-50 via-white to-pink-50 dark:bg-gray-900">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 class="text-3xl font-bold mb-4 text-center text-gray-900 dark:text-white">Send us a Message</h2>
         <p class="text-center text-gray-600 dark:text-gray-400 mb-8">Have a question? We'd love to hear from you</p>
         
         <div id="alertContainer"></div>
 
-        <form id="contactForm" class="bg-[#f5f1e8] dark:bg-gray-800 p-8 rounded-lg shadow-lg">
+        <form id="contactForm" class="bg-pink-50 dark:bg-gray-800 p-8 rounded-lg shadow-lg">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                 <div>
                     <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Full Name *</label>
-                    <input type="text" name="name" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <input type="text" name="name" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-pink-500">
                 </div>
                 <div>
                     <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Email *</label>
-                    <input type="email" name="email" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <input type="email" name="email" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-pink-500">
                 </div>
             </div>
 
             <div class="mb-6">
                 <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Phone</label>
-                <input type="tel" name="phone" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <input type="tel" name="phone" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-pink-500">
             </div>
 
             <div class="mb-6">
                 <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Message *</label>
-                <textarea name="message" rows="6" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+                <textarea name="message" rows="6" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-pink-500"></textarea>
             </div>
 
-            <button type="submit" class="w-full px-8 py-4 bg-gradient-to-r from-amber-400 to-amber-600 text-white rounded-lg font-bold text-lg hover:shadow-xl transition transform hover:scale-105">
+            <button type="submit" class="w-full px-8 py-4 bg-gradient-to-r from-pink-400 to-pink-600 text-white rounded-lg font-bold text-lg hover:shadow-xl transition transform hover:scale-105">
                 Send Message
             </button>
         </form>

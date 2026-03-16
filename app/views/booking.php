@@ -2,143 +2,158 @@
 ob_start();
 ?>
 
-<!-- Page Header -->
-<section class="relative overflow-hidden" style="height: 400px;">
-    <div class="absolute inset-0">
-        <img src="/DuAnWebDatLichNail/app/components/img/banner.png" alt="Background" class="w-full h-full object-cover">
-        <div class="absolute inset-0 bg-black/40"></div>
-    </div>
-    
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 h-full flex items-center justify-center">
-        <div class="text-center">
-            <h1 class="text-6xl md:text-7xl font-bold text-white mb-4 drop-shadow-lg">Book Appointment</h1>
-            <p class="text-2xl text-white drop-shadow-md">Choose your preferred location</p>
-        </div>
-    </div>
-</section>
-
-<!-- Shop Selection -->
-<section class="py-20 bg-[#ebe5d9] dark:bg-gray-900">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-4xl font-bold text-center mb-12 text-gray-900 dark:text-white">Select Your Shop</h2>
+<!-- Booking Section -->
+<section class="min-h-screen bg-gradient-to-br from-pink-50 via-white to-pink-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-            <?php foreach ($shops as $shop): ?>
-            <div class="shop-card bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer border-4 border-transparent hover:border-amber-500" 
-                 data-shop-id="<?php echo $shop['shop_id']; ?>"
-                 data-shop-name="<?php echo htmlspecialchars($shop['shop_name']); ?>">
-                <div class="p-8">
-                    <div class="text-4xl mb-4 text-center">📍</div>
-                    <h3 class="text-2xl font-bold mb-4 text-gray-900 dark:text-white text-center">
-                        <?php echo htmlspecialchars($shop['shop_name']); ?>
-                    </h3>
-                    <p class="text-gray-700 dark:text-gray-300 mb-4 text-center leading-relaxed">
-                        <?php echo htmlspecialchars($shop['address']); ?>
-                    </p>
-                    <div class="text-center">
-                        <button class="select-shop-btn px-6 py-3 bg-gradient-to-r from-amber-500 to-amber-600 text-white rounded-full font-bold hover:shadow-lg transition">
-                            Select This Shop
-                        </button>
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-5xl font-bold bg-gradient-to-r from-pink-500 to-pink-600 bg-clip-text text-transparent mb-2">
+                Book Now
+            </h1>
+        </div>
+
+        <!-- Booking Form -->
+        <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-2xl p-8 md:p-10">
+            <form id="appointmentForm">
+                
+                <!-- Two Column Layout -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    
+                    <!-- Left Column -->
+                    <div class="space-y-8">
+                        
+                        <!-- Step 1: Phone Number -->
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-r from-pink-500 to-pink-600 flex items-center justify-center text-white font-bold text-lg">
+                                    1
+                                </div>
+                                <label class="text-lg font-bold text-gray-900 dark:text-white">
+                                    Phone Number
+                                </label>
+                            </div>
+                            <input type="tel" name="phone" required placeholder="Enter phone number"
+                                   class="w-full px-5 py-4 border-2 border-gray-200 dark:border-gray-600 rounded-2xl focus:ring-2 focus:ring-pink-500 focus:border-pink-500 dark:bg-gray-700 dark:text-white text-lg transition-all">
+                        </div>
+
+                        <!-- Step 2: Name -->
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-r from-pink-500 to-pink-600 flex items-center justify-center text-white font-bold text-lg">
+                                    2
+                                </div>
+                                <label class="text-lg font-bold text-gray-900 dark:text-white">
+                                    Full Name
+                                </label>
+                            </div>
+                            <input type="text" name="name" required placeholder="Your name"
+                                   class="w-full px-5 py-4 border-2 border-gray-200 dark:border-gray-600 rounded-2xl focus:ring-2 focus:ring-pink-500 focus:border-pink-500 dark:bg-gray-700 dark:text-white text-lg transition-all">
+                        </div>
+
+                        <!-- Step 3: Shop Selection -->
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-r from-pink-500 to-pink-600 flex items-center justify-center text-white font-bold text-lg">
+                                    3
+                                </div>
+                                <label class="text-lg font-bold text-gray-900 dark:text-white">
+                                    Select Shop
+                                </label>
+                            </div>
+                            <select name="shop_id" required
+                                    class="w-full px-5 py-4 border-2 border-gray-200 dark:border-gray-600 rounded-2xl focus:ring-2 focus:ring-pink-500 focus:border-pink-500 dark:bg-gray-700 dark:text-white text-lg transition-all">
+                                <option value="">Choose a shop</option>
+                                <?php foreach ($shops as $shop): ?>
+                                <option value="<?php echo $shop['shop_id']; ?>">
+                                    <?php echo htmlspecialchars($shop['shop_name']); ?>
+                                </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+
+                        <!-- Step 4: Date Selection -->
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-r from-pink-500 to-pink-600 flex items-center justify-center text-white font-bold text-lg">
+                                    4
+                                </div>
+                                <label class="text-lg font-bold text-gray-900 dark:text-white">
+                                    Select Date
+                                </label>
+                            </div>
+                            <div id="dateGrid" class="grid grid-cols-4 gap-3">
+                                <!-- Dates will be generated by JavaScript -->
+                            </div>
+                            <input type="hidden" name="booking_date" id="selectedDate" required>
+                        </div>
+
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="space-y-8">
+                        
+                        <!-- Step 5: Time Selection -->
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-r from-pink-500 to-pink-600 flex items-center justify-center text-white font-bold text-lg">
+                                    5
+                                </div>
+                                <label class="text-lg font-bold text-gray-900 dark:text-white">
+                                    Select Time (09:00 - 21:00)
+                                </label>
+                            </div>
+                            <div id="timeGrid" class="grid grid-cols-4 gap-2">
+                                <!-- Times will be generated by JavaScript -->
+                            </div>
+                            <input type="hidden" name="booking_time" id="selectedTime" required>
+                        </div>
+
+                        <!-- Step 6: Service Selection -->
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-r from-pink-500 to-pink-600 flex items-center justify-center text-white font-bold text-lg">
+                                    6
+                                </div>
+                                <label class="text-lg font-bold text-gray-900 dark:text-white">
+                                    Select Service
+                                </label>
+                            </div>
+                            <select name="service_id" required
+                                    class="w-full px-5 py-4 border-2 border-gray-200 dark:border-gray-600 rounded-2xl focus:ring-2 focus:ring-pink-500 focus:border-pink-500 dark:bg-gray-700 dark:text-white text-lg transition-all">
+                                <option value="">Choose a service</option>
+                                <?php foreach ($services as $service): ?>
+                                <option value="<?php echo $service['service_id']; ?>" 
+                                        data-duration="<?php echo $service['duration_minutes']; ?>">
+                                    <?php echo htmlspecialchars($service['service_name']); ?> - 
+                                    A$<?php echo number_format($service['price'], 2); ?>
+                                </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+
+                        <!-- Step 7: Notes -->
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-r from-pink-500 to-pink-600 flex items-center justify-center text-white font-bold text-lg">
+                                    ✏️
+                                </div>
+                                <label class="text-lg font-bold text-gray-900 dark:text-white">
+                                    Special Requests (Optional)
+                                </label>
+                            </div>
+                            <textarea name="notes" rows="4" placeholder="E.g: Gel manicure, Gel pedicure..."
+                                      class="w-full px-5 py-4 border-2 border-gray-200 dark:border-gray-600 rounded-2xl focus:ring-2 focus:ring-pink-500 focus:border-pink-500 dark:bg-gray-700 dark:text-white text-lg transition-all resize-none"></textarea>
+                        </div>
+
                     </div>
                 </div>
-            </div>
-            <?php endforeach; ?>
-        </div>
 
-        <!-- Booking Form (Hidden initially) -->
-        <div id="bookingForm" class="hidden max-w-3xl mx-auto bg-white dark:bg-gray-800 rounded-xl shadow-2xl p-8">
-            <div class="mb-6 text-center">
-                <h3 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Book Your Appointment</h3>
-                <p class="text-lg text-gray-600 dark:text-gray-400">
-                    Selected Shop: <span id="selectedShopName" class="font-bold text-amber-600"></span>
-                </p>
-            </div>
-
-            <form id="appointmentForm" class="space-y-6">
-                <input type="hidden" id="shopId" name="shop_id">
-
-                <!-- Name -->
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                        Full Name *
-                    </label>
-                    <input type="text" name="name" required
-                           class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
-                </div>
-
-                <!-- Phone -->
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                        Phone Number *
-                    </label>
-                    <input type="tel" name="phone" required
-                           class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
-                </div>
-
-                <!-- Email -->
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                        Email (Optional)
-                    </label>
-                    <input type="email" name="email"
-                           class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
-                </div>
-
-                <!-- Service -->
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                        Service *
-                    </label>
-                    <select name="service_id" required
-                            class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
-                        <option value="">Select a service</option>
-                        <?php foreach ($services as $service): ?>
-                        <option value="<?php echo $service['service_id']; ?>" 
-                                data-duration="<?php echo $service['duration_minutes']; ?>">
-                            <?php echo htmlspecialchars($service['service_name']); ?> - 
-                            A$<?php echo number_format($service['price'], 2); ?>
-                        </option>
-                        <?php endforeach; ?>
-                    </select>
-                </div>
-
-                <!-- Date -->
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                        Date *
-                    </label>
-                    <input type="date" name="booking_date" required
-                           min="<?php echo date('Y-m-d'); ?>"
-                           class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
-                </div>
-
-                <!-- Time -->
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                        Time *
-                    </label>
-                    <input type="time" name="booking_time" required
-                           class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
-                </div>
-
-                <!-- Notes -->
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                        Notes (Optional)
-                    </label>
-                    <textarea name="notes" rows="3"
-                              class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent dark:bg-gray-700 dark:text-white"></textarea>
-                </div>
-
-                <!-- Buttons -->
-                <div class="flex gap-4">
-                    <button type="button" id="backBtn"
-                            class="flex-1 px-6 py-3 border-2 border-gray-300 text-gray-700 dark:text-gray-300 rounded-lg font-bold hover:bg-gray-100 dark:hover:bg-gray-700 transition">
-                        Back to Shops
-                    </button>
+                <!-- Submit Button (Full Width) -->
+                <div class="mt-8">
                     <button type="submit"
-                            class="flex-1 px-6 py-3 bg-gradient-to-r from-amber-500 to-amber-600 text-white rounded-lg font-bold hover:shadow-lg transition">
-                        Confirm Booking
+                            class="w-full py-5 bg-gradient-to-r from-pink-500 to-pink-600 text-white rounded-2xl font-bold text-xl hover:shadow-2xl hover:scale-[1.02] transition-all duration-300">
+                        Book Now
                     </button>
                 </div>
             </form>
@@ -147,30 +162,99 @@ ob_start();
 </section>
 
 <script>
-// Shop selection
-document.querySelectorAll('.shop-card').forEach(card => {
-    card.addEventListener('click', function() {
-        const shopId = this.dataset.shopId;
-        const shopName = this.dataset.shopName;
+// Generate dates (next 7 days + "More" button)
+function generateDates() {
+    const dateGrid = document.getElementById('dateGrid');
+    const today = new Date();
+    
+    for (let i = 0; i < 7; i++) {
+        const date = new Date(today);
+        date.setDate(today.getDate() + i);
         
-        document.getElementById('shopId').value = shopId;
-        document.getElementById('selectedShopName').textContent = shopName;
+        const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const dayName = dayNames[date.getDay()];
+        const dateStr = date.getDate().toString().padStart(2, '0') + '/' + 
+                       (date.getMonth() + 1).toString().padStart(2, '0');
+        const fullDate = date.toISOString().split('T')[0];
         
-        // Hide shop selection, show form
-        document.querySelector('.grid').classList.add('hidden');
-        document.getElementById('bookingForm').classList.remove('hidden');
-        
-        // Scroll to form
-        document.getElementById('bookingForm').scrollIntoView({ behavior: 'smooth' });
-    });
-});
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'date-btn p-4 rounded-2xl border-2 border-pink-200 bg-pink-50 hover:bg-pink-100 dark:bg-pink-900/20 dark:border-pink-800 dark:hover:bg-pink-900/40 transition-all text-center';
+        btn.innerHTML = `
+            <div class="text-sm font-bold text-pink-600 dark:text-pink-400">${dayName}</div>
+            <div class="text-lg font-bold text-gray-900 dark:text-white mt-1">${dateStr}</div>
+        `;
+        btn.dataset.date = fullDate;
+        btn.onclick = () => selectDate(btn, fullDate);
+        dateGrid.appendChild(btn);
+    }
+    
+    // Add "More" button
+    const moreBtn = document.createElement('button');
+    moreBtn.type = 'button';
+    moreBtn.className = 'p-4 rounded-2xl border-2 border-dashed border-pink-300 hover:border-pink-500 hover:bg-pink-50 dark:border-pink-700 dark:hover:bg-pink-900/20 transition-all flex items-center justify-center';
+    moreBtn.innerHTML = `
+        <div class="text-center">
+            <div class="text-3xl text-pink-500">+</div>
+            <div class="text-sm font-bold text-pink-600 dark:text-pink-400 mt-1">More</div>
+        </div>
+    `;
+    moreBtn.onclick = () => {
+        const input = document.createElement('input');
+        input.type = 'date';
+        input.min = new Date().toISOString().split('T')[0];
+        input.onchange = (e) => {
+            document.getElementById('selectedDate').value = e.target.value;
+            document.querySelectorAll('.date-btn').forEach(b => b.classList.remove('!bg-pink-500', '!text-white', '!border-pink-500'));
+        };
+        input.click();
+    };
+    dateGrid.appendChild(moreBtn);
+}
 
-// Back button
-document.getElementById('backBtn').addEventListener('click', function() {
-    document.querySelector('.grid').classList.remove('hidden');
-    document.getElementById('bookingForm').classList.add('hidden');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-});
+// Generate time slots (09:00 - 21:00)
+function generateTimes() {
+    const timeGrid = document.getElementById('timeGrid');
+    const times = [];
+    
+    for (let hour = 9; hour <= 21; hour++) {
+        times.push(`${hour.toString().padStart(2, '0')}:00`);
+    }
+    
+    times.forEach(time => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'time-btn px-4 py-3 rounded-xl border-2 border-gray-200 bg-white hover:bg-gray-50 dark:bg-gray-700 dark:border-gray-600 dark:hover:bg-gray-600 transition-all text-center font-semibold text-gray-700 dark:text-gray-300';
+        btn.textContent = time;
+        btn.dataset.time = time;
+        btn.onclick = () => selectTime(btn, time);
+        timeGrid.appendChild(btn);
+    });
+}
+
+// Select date
+function selectDate(btn, date) {
+    document.getElementById('selectedDate').value = date;
+    document.querySelectorAll('.date-btn').forEach(b => {
+        b.classList.remove('!bg-pink-500', '!border-pink-500');
+        b.querySelectorAll('div').forEach(d => d.classList.remove('!text-white'));
+    });
+    btn.classList.add('!bg-pink-500', '!border-pink-500');
+    btn.querySelectorAll('div').forEach(d => d.classList.add('!text-white'));
+}
+
+// Select time
+function selectTime(btn, time) {
+    document.getElementById('selectedTime').value = time;
+    document.querySelectorAll('.time-btn').forEach(b => {
+        b.classList.remove('!bg-pink-500', '!text-white', '!border-pink-500');
+    });
+    btn.classList.add('!bg-pink-500', '!text-white', '!border-pink-500');
+}
+
+// Initialize
+generateDates();
+generateTimes();
 
 // Form submission
 document.getElementById('appointmentForm').addEventListener('submit', async function(e) {
@@ -180,11 +264,20 @@ document.getElementById('appointmentForm').addEventListener('submit', async func
     const serviceSelect = this.querySelector('[name="service_id"]');
     const selectedOption = serviceSelect.options[serviceSelect.selectedIndex];
     
+    // Validate required fields
+    if (!formData.get('booking_date')) {
+        alert('Please select a date!');
+        return;
+    }
+    if (!formData.get('booking_time')) {
+        alert('Please select a time!');
+        return;
+    }
+    
     const data = {
         shop_id: formData.get('shop_id'),
         name: formData.get('name'),
         phone: formData.get('phone'),
-        email: formData.get('email'),
         service_id: formData.get('service_id'),
         booking_date: formData.get('booking_date'),
         booking_time: formData.get('booking_time'),
@@ -204,15 +297,17 @@ document.getElementById('appointmentForm').addEventListener('submit', async func
         const result = await response.json();
         
         if (result.success) {
-            alert('Booking successful! We will contact you soon.');
+            alert('✅ Booking successful! We will contact you soon.');
             this.reset();
-            document.querySelector('.grid').classList.remove('hidden');
-            document.getElementById('bookingForm').classList.add('hidden');
+            document.querySelectorAll('.date-btn, .time-btn').forEach(b => {
+                b.classList.remove('!bg-pink-500', '!text-white', '!border-pink-500');
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         } else {
-            alert('Booking failed: ' + (result.error || 'Unknown error'));
+            alert('❌ Booking failed: ' + (result.error || 'Unknown error'));
         }
     } catch (error) {
-        alert('Error: ' + error.message);
+        alert('❌ Error: ' + error.message);
     }
 });
 </script>
