@@ -160,7 +160,7 @@ class AdminController extends \Controller {
 
     public function contactSettings() {
         $storeModel = new \Models\Store();
-        $store = $storeModel->getStoreInfo();
+        $store = $storeModel->getContactInfo();
 
         $this->render('admin/contact-settings', [
             'store' => $store
@@ -177,9 +177,9 @@ class AdminController extends \Controller {
             $result = $storeModel->updateContactInfo($phone, $zalo, $facebook);
 
             if ($result) {
-                $_SESSION['success'] = 'Contact settings updated successfully!';
+                $_SESSION['success'] = 'Cập nhật cài đặt liên hệ thành công!';
             } else {
-                $_SESSION['error'] = 'Failed to update contact settings.';
+                $_SESSION['error'] = 'Không thể cập nhật cài đặt liên hệ.';
             }
 
             header('Location: /DuAnWebDatLichNail/admin/contact-settings');

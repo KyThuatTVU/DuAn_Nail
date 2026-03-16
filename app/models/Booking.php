@@ -22,9 +22,22 @@ class Booking {
                 FROM bookings b
                 JOIN customers c ON b.customer_id = c.customer_id
                 JOIN services s ON b.service_id = s.service_id
-                WHERE b.store_id = ? ORDER BY b.booking_date DESC";
+                WHERE b.store_id = ? ORDER BY b.booking_date DESC, b.booking_time DESC";
         $stmt = $this->db->prepare($sql);
         $stmt->bind_param("i", $storeId);
+        $stmt->execute();
+        return $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+    }
+
+    public function getBookingsByDate($date, $storeId = 1) {
+        $sql = "SELECT b.*, c.name, c.phone, s.service_name, s.price 
+                FROM bookings b
+                JOIN customers c ON b.customer_id = c.customer_id
+                JOIN services s ON b.service_id = s.service_id
+                WHERE b.store_id = ? AND b.booking_date = ?
+                ORDER BY b.booking_time";
+        $stmt = $this->db->prepare($sql);
+        $stmt->bind_param("is", $storeId, $date);
         $stmt->execute();
         return $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
     }

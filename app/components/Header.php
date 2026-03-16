@@ -5,9 +5,9 @@
  */
 ?>
 <!-- Top Bar -->
-<div class="bg-gray-900 dark:bg-black text-white py-2 fixed top-0 left-0 right-0 z-50">
+<div class="bg-gray-900 dark:bg-black text-white py-3 fixed top-0 left-0 right-0 z-50 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row justify-between items-center gap-2 sm:gap-4 text-sm">
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-2 sm:gap-4 text-xs sm:text-sm">
             <!-- Left: Phone -->
             <div class="flex items-center gap-2">
                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
@@ -65,7 +65,7 @@
 </div>
 
 <!-- Main Header -->
-<header id="mainHeader" class="fixed top-10 left-0 right-0 z-40 bg-white/98 dark:bg-gray-900/98 backdrop-blur-md shadow-sm transition-all duration-300">
+<header id="mainHeader" class="fixed left-0 right-0 z-40 bg-white/98 dark:bg-gray-900/98 backdrop-blur-md shadow-sm transition-all duration-300" style="top: var(--topbar-height, 80px);">
     <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-24">
             <!-- Logo -->
@@ -146,10 +146,34 @@
     </nav>
 </header>
 
-<!-- Spacer for fixed header (topbar 40px + main header 96px = 136px) -->
-<div style="height: 136px;"></div>
+<!-- Spacer for fixed header -->
+<div id="headerSpacer" style="height: 176px;"></div>
 
 <script>
+// Calculate and set header heights dynamically
+function updateHeaderHeights() {
+    const topBar = document.querySelector('.bg-gray-900');
+    const mainHeader = document.getElementById('mainHeader');
+    const headerSpacer = document.getElementById('headerSpacer');
+    
+    if (topBar && mainHeader && headerSpacer) {
+        const topBarHeight = topBar.offsetHeight;
+        const mainHeaderHeight = mainHeader.offsetHeight;
+        const totalHeight = topBarHeight + mainHeaderHeight;
+        
+        // Update CSS variable for main header position
+        document.documentElement.style.setProperty('--topbar-height', topBarHeight + 'px');
+        mainHeader.style.top = topBarHeight + 'px';
+        
+        // Update spacer height
+        headerSpacer.style.height = totalHeight + 'px';
+    }
+}
+
+// Update on load and resize
+window.addEventListener('load', updateHeaderHeights);
+window.addEventListener('resize', updateHeaderHeights);
+
 // Dark Mode Toggle
 document.getElementById('darkModeToggle')?.addEventListener('click', function() {
     document.documentElement.classList.toggle('dark');
@@ -173,6 +197,9 @@ updateDarkModeIcons();
 document.getElementById('mobileMenuBtn')?.addEventListener('click', function() {
     const mobileMenu = document.getElementById('mobileMenu');
     mobileMenu.classList.toggle('hidden');
+    
+    // Update heights when menu toggles
+    setTimeout(updateHeaderHeights, 10);
 });
 
 // Scroll Effect - Shrink header on scroll
